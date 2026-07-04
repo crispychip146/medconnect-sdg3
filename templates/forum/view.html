@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}{{ post.title }} — Forum{% endblock %}
+{% block container_class %}narrow{% endblock %}
+
+{% block content %}
+<div style="margin-bottom: 1rem;">
+    <a href="{{ url_for('forum.forum_index') }}" style="color: var(--muted); font-size: 0.92rem;">← Back to forum</a>
+</div>
+
+<article class="card">
+    <div style="display: flex; gap: 1rem; align-items: flex-start;">
+        <div class="avatar {{ 'anon' if post.anonymous else '' }}" style="width: 48px; height: 48px; font-size: 1.2rem; flex-shrink: 0;">
+            {{ 'A' if post.anonymous else post.display_author[0]|upper }}
+        </div>
+        <div style="flex: 1; min-width: 0;">
+            <div class="meta" style="font-size: 0.85rem; color: var(--muted); margin-bottom: 0.4rem;">
+                <span class="tag cat">{{ post.category|replace('-', ' ') }}</span>
+                {% if post.anonymous %}
+                    <span class="tag anon">Anonymous</span>
+                {% else %}
+                    <span style="color: var(--ink);">by <strong>{{ post.display_author }}</strong></span>
+                {% endif %}
+                <span class="dot">·</span>
+                <span>{{ post.created_at.strftime('%b %d, %Y · %H:%M') }}</span>
+            </div>
+            <h2 style="margin-bottom: 1rem;">{{ post.title }}</h2>
+            <div style="white-space: pre-wrap; font-size: 1.02rem; line-height: 1.65;">{{ post.body }}</div>
+        </div>
+    </div>
+</article>
+
+<section class="card">
+    <p class="eyebrow">{{ comments|length }} repl{{ 'y' if comments|length == 1 else 'ies' }}</p>
+    {% for comment in comments %}
+        <div class="comment">
+            <div class="avatar {{ 'anon' if comment.anonymous else '' }}">
+                {{ 'A' if comment.anonymous else comment.display_author[0]|upper }}
+            </div>
+            <div class="body">
+                <div class="meta">
+                    <strong style="color: var(--ink);">{{ comment.display_author }}</strong>
+                    <span>·</span>
+                    <span>{{ comment.created_at.strftime('%b %d, %H:%M') }}</span>
+                </div>
+                <p>{{ comment.body }}</p>
+            </div>
+        </div>
+    {% else %}
+        <p style="color: var(--muted);">No replies yet — be the first to respond.</p>
+    {% endfor %}
+</section>
+
+<div class="card">
+    <h3 style="margin-bottom: 1rem;">Add a reply</h3>
+    {% if user %}
+        <form method="POST">
+            <div class="form-group">
+                <textarea class="form-control" name="body" rows="4" required placeholder="Be supportive and respectful."></textarea>
+            </div>
+            <div class="form-group">
+                <label class="checkbox">
+                    <input type="checkbox" name="anonymous" value="on">
+                    Reply anonymously
+                </label>
+            </div>
+            <button class="btn btn-primary" type="submit">Post reply</button>
+        </form>
+    {% else %}
+        <p style="margin: 0;">
+            <a href="{{ url_for('auth.login') }}">Log in</a> or
+            <a href="{{ url_for('auth.register') }}">create an account</a> to join the conversation.
+        </p>
+    {% endif %}
+</div>
+{% endblock %}

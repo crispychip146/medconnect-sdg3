@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% import "_glyphs.html" as g %}
+
+{% block title %}Resource library — MedConnect{% endblock %}
+
+{% block content %}
+<div class="card">
+    <p class="eyebrow">Curated for quality</p>
+    <h2>Resources you'll trust</h2>
+    <p style="max-width: 60ch;">
+        Every link here points at a real, currently-operating organization.
+        <a href="{{ url_for('main.crisis') }}">Need immediate help? Jump to crisis resources →</a>
+    </p>
+
+    <div class="chip-row">
+        <a class="chip {{ 'active' if not current_category else '' }}" href="{{ url_for('resources.resources_index') }}">All</a>
+        <a class="chip {{ 'active' if current_category == 'hotline' else '' }}" href="{{ url_for('resources.resources_index', category='hotline') }}">Hotlines</a>
+        <a class="chip {{ 'active' if current_category == 'article' else '' }}" href="{{ url_for('resources.resources_index', category='article') }}">Articles</a>
+        <a class="chip {{ 'active' if current_category == 'app' else '' }}" href="{{ url_for('resources.resources_index', category='app') }}">Apps</a>
+        <a class="chip {{ 'active' if current_category == 'guide' else '' }}" href="{{ url_for('resources.resources_index', category='guide') }}">Guides</a>
+    </div>
+</div>
+
+{% for resource in resources %}
+<div class="resource-card {% if resource.is_crisis %}crisis{% endif %}">
+    <span class="glyph glyph-lg glyph-{{ resource.category }}">{{ g.category(resource.category) }}</span>
+    <div class="body">
+        <div class="audience">
+            {{ resource.category|upper }}
+            {% if resource.audience %}· {{ resource.audience }}{% endif %}
+            {% if resource.is_crisis %}· <span class="tag crisis">CRISIS</span>{% endif %}
+        </div>
+        <h3>{{ resource.title }}</h3>
+        <p>{{ resource.description }}</p>
+        {% if resource.url %}
+            <a class="btn {{ 'btn-danger' if resource.is_crisis else 'btn-primary' }}" href="{{ resource.url }}" target="_blank" rel="noopener">Open <span aria-hidden="true">{{ g.arrow_right() }}</span></a>
+        {% else %}
+            <span class="btn btn-soft" style="cursor: default;">Available inside MedConnect</span>
+        {% endif %}
+    </div>
+</div>
+{% else %}
+<div class="card">
+    <p style="text-align: center; color: var(--muted);">No resources in this category yet.</p>
+</div>
+{% endfor %}
+{% endblock %}

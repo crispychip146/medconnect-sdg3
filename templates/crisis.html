@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% import "_glyphs.html" as g %}
+
+{% block title %}Crisis help — MedConnect{% endblock %}
+
+{% block content %}
+<div class="crisis-banner">
+    <strong>If you or someone you know is in immediate danger, call your local emergency number now.</strong>
+    <p>(e.g. <strong style="color:#fff;">911</strong> in the US · <strong style="color:#fff;">999</strong> in the UK · <strong style="color:#fff;">112</strong> in the EU.) The lines below connect you with trained crisis counsellors 24/7.</p>
+</div>
+
+{% for resource in resources %}
+<div class="resource-card crisis">
+    <span class="glyph glyph-lg" style="color: var(--danger);">{{ g.phone() }}</span>
+    <div class="body">
+        <div class="audience">{{ resource.audience }}</div>
+        <h3>{{ resource.title }}</h3>
+        <p>{{ resource.description }}</p>
+        {% if resource.url %}
+            <a class="btn btn-danger" href="{{ resource.url }}" target="_blank" rel="noopener">Open resource</a>
+        {% endif %}
+    </div>
+</div>
+{% else %}
+<div class="card">
+    <p>No crisis resources are loaded yet. Search online for "crisis helpline" + your country.</p>
+</div>
+{% endfor %}
+
+<div class="card">
+    <div style="display: flex; gap: 1rem; align-items: flex-start;">
+        <span class="glyph glyph-lg" style="color: var(--peach-deep);">{{ g.wellness() }}</span>
+        <div>
+            <h3 style="margin-bottom: 0.4rem;">You are not alone</h3>
+            <p style="margin-bottom: 0;">
+                Reaching out is a sign of strength. Even if you don't feel like talking yet,
+                consider telling one trusted person how you're doing.
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

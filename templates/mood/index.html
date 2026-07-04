@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% import "_glyphs.html" as g %}
+
+{% block title %}Mood tracking — MedConnect{% endblock %}
+
+{% block content %}
+<div class="card">
+    <p class="eyebrow">Daily check-in</p>
+    <h2>How are you, really?</h2>
+    <p>Pick a number from 1 (the lowest) to 10 (the highest). A short note helps you remember the moment.</p>
+
+    <form method="POST" action="{{ url_for('mood.mood_log') }}" style="margin-top: 1.5rem;">
+        <div class="scale-legend">
+            <span>low</span>
+            <span>neutral</span>
+            <span>high</span>
+        </div>
+        <div class="mood-scale">
+            {% for i in range(1, 11) %}
+                <div class="cell" data-mood="{{ i }}">
+                    <input type="radio" id="mood{{ i }}" name="score" value="{{ i }}" required>
+                    <label for="mood{{ i }}">{{ i }}</label>
+                </div>
+            {% endfor %}
+        </div>
+
+        <div class="form-group" style="margin-top: 1.5rem;">
+            <label for="note">Optional note</label>
+            <textarea class="form-control" id="note" name="note" placeholder="What's on your mind? No pressure."></textarea>
+        </div>
+
+        <div style="display: flex; gap: 0.6rem; align-items: center;">
+            <button class="btn btn-primary" type="submit">Log mood</button>
+            <span style="color: var(--muted); font-size: 0.88rem;">Just be honest — there's no wrong answer.</span>
+        </div>
+    </form>
+</div>
+
+<div class="chart-wrap">
+    <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 0.5rem;">
+        <div>
+            <p class="eyebrow" style="margin-bottom: 0.2rem;">Your patterns</p>
+            <h3 style="margin: 0;">Last 14 days</h3>
+        </div>
+        {% if summary.count %}
+        <div style="display: flex; gap: 1.25rem; align-items: center; flex-wrap: wrap; font-family: var(--font-mono); font-size: 0.85rem; color: var(--muted);">
+            <span><strong style="font-family: var(--font-display); color: var(--ink); font-size: 1.4rem;">{{ summary.count }}</strong> entries · 7d</span>
+            <span>·</span>
+            <span>average <strong style="font-family: var(--font-display); color: var(--ink); font-size: 1.4rem;">{{ "%.1f"|format(summary.average) }}</strong>/10</span>
+        </div>
+        {% endif %}
+    </div>
+    {% if has_chart_data %}
+        <div style="position: relative; height: 260px;">
+            <canvas id="moodChart"
+                    data-labels='{{ chart_labels|tojson }}'
+                    data-scores='{{ chart_scores|tojson }}'></canvas>
+        </div>
+    {% else %}
+        <p style="color: var(--muted); margin: 1rem 0;">Log a few entries above and your chart will appear here.</p>
+    {% endif %}
+</div>
+
+<div class="card">
+    <p class="eyebrow">Recent entries</p>
+    {% if moods %}
+        <div style="margin-top: 0.5rem;">
+        {% for mood in moods %}
+            <div class="mood-entry">
+                <div class="score mono">
+                    {{ mood.score }}
+                    <small>of 10</small>
+                </div>
+                <div class="note">{{ mood.note or "(no note)" }}</div>
+                <div class="when">{{ mood.created_at.strftime('%b %d · %H:%M') }}</div>
+            </div>
+        {% endfor %}
+        </div>
+    {% else %}
+        <p style="color: var(--muted);">No moods logged yet. Try logging today's mood above.</p>
+    {% endif %}
+</div>
+{% endblock %}

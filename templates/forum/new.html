@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}New post — Forum{% endblock %}
+{% block container_class %}narrow{% endblock %}
+
+{% block content %}
+<div class="card">
+    <p class="eyebrow">New post</p>
+    <h2>Start a discussion</h2>
+    <p>Be kind. Posts that violate the spirit of this space may be removed.</p>
+
+    <form method="POST" action="{{ url_for('forum.forum_new') }}" style="margin-top: 1.25rem;">
+        <div class="form-group">
+            <label for="title">Title</label>
+            <input class="form-control" id="title" name="title" required maxlength="200" placeholder="What's on your mind?">
+        </div>
+
+        <div class="form-group">
+            <label>Category</label>
+            <div class="activity-pills" style="margin-top: 0.25rem;">
+                {% for cat in categories %}
+                    <input type="radio" id="cat-{{ cat }}" name="category" value="{{ cat }}" {{ 'checked' if loop.first else '' }}>
+                    <label for="cat-{{ cat }}">{{ cat|replace('-', ' ') }}</label>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="body">Your message</label>
+            <textarea class="form-control" id="body" name="body" rows="9" required placeholder="Share what you're comfortable with. Take your time."></textarea>
+            <p class="form-hint">Plain text. Line breaks are preserved.</p>
+        </div>
+
+        <div class="form-group">
+            <label class="checkbox">
+                <input type="checkbox" name="anonymous" value="on">
+                Post anonymously — your username will not be shown
+            </label>
+        </div>
+
+        <div style="display: flex; gap: 0.6rem;">
+            <button class="btn btn-primary" type="submit">Publish post</button>
+            <a class="btn btn-ghost" href="{{ url_for('forum.forum_index') }}">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

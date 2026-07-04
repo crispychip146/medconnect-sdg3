@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="MedConnect — a supportive community for mental health and well-being. Log your mood, find calm, and connect with peers.">
+    <title>{% block title %}MedConnect{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js" defer></script>
+    <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</head>
+<body>
+    <header class="navbar">
+        <a class="brand" href="{{ url_for('main.index') }}">
+            <span class="glyph" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" width="16" height="16">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+            </span>
+            MedConnect
+        </a>
+        <nav>
+            <a href="{{ url_for('main.index') }}" class="{{ 'active' if request.endpoint == 'main.index' else '' }}">Home</a>
+            <a href="{{ url_for('forum.forum_index') }}" class="{{ 'active' if request.endpoint and request.endpoint.startswith('forum.') else '' }}">Forum</a>
+            <a href="{{ url_for('resources.resources_index') }}" class="{{ 'active' if request.endpoint and request.endpoint.startswith('resources.') else '' }}">Resources</a>
+            <a href="{{ url_for('main.crisis') }}">Crisis</a>
+            <a href="{{ url_for('main.about') }}" class="{{ 'active' if request.endpoint == 'main.about' else '' }}">About</a>
+            {% if user %}
+                <a href="{{ url_for('mood.mood_home') }}" class="{{ 'active' if request.endpoint == 'mood.mood_home' else '' }}">Mood</a>
+                <a href="{{ url_for('wellness.wellness_home') }}" class="{{ 'active' if request.endpoint == 'wellness.wellness_home' else '' }}">Wellness</a>
+                <a href="{{ url_for('auth.logout') }}" class="cta">Logout</a>
+            {% else %}
+                <a href="{{ url_for('auth.login') }}" class="{{ 'active' if request.endpoint == 'auth.login' else '' }}">Log in</a>
+                <a href="{{ url_for('auth.register') }}" class="cta">Sign up</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    <main class="container {% block container_class %}{% endblock %}">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="flash flash-{{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <div class="footer-inner">
+            <div>
+                <h4>MedConnect</h4>
+                <p>A free, supportive community for tracking how you feel, learning self-care skills, and connecting with peers. Built for <strong style="color: var(--peach);">UN SDG&nbsp;3</strong> — Good Health and Well-being.</p>
+            </div>
+            <div>
+                <h4>Explore</h4>
+                <ul>
+                    <li><a href="{{ url_for('forum.forum_index') }}">Peer forum</a></li>
+                    <li><a href="{{ url_for('resources.resources_index') }}">Resource library</a></li>
+                    <li><a href="{{ url_for('wellness.wellness_home') }}">Wellness tools</a></li>
+                    <li><a href="{{ url_for('mood.mood_home') }}">Mood tracker</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>If you need help now</h4>
+                <ul>
+                    <li><a href="{{ url_for('main.crisis') }}">Crisis resources →</a></li>
+                    <li><a href="https://988lifeline.org" target="_blank" rel="noopener">988 Lifeline (US)</a></li>
+                    <li><a href="https://findahelpline.com" target="_blank" rel="noopener">Find a helpline (global)</a></li>
+                </ul>
+            </div>
+            <div class="copy" style="grid-column: 1 / -1;">
+                <div class="mood-ribbon" style="margin-bottom: 1.5rem;"></div>
+                MedConnect · Supporting SDG 3 · Not a substitute for professional medical advice.
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

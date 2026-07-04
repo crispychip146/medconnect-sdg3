@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% import "_glyphs.html" as g %}
+
+{% block title %}Wellness — MedConnect{% endblock %}
+
+{% block content %}
+<section class="breathing-stage">
+    <p class="eyebrow" style="color: var(--peach);">Guided breathing</p>
+    <h2>Box breathing · 4-4-4-4</h2>
+    <p style="max-width: 50ch; margin: 0.5rem auto 0;">Follow the circle. One full cycle takes about 16 seconds. Aim for four cycles.</p>
+
+    <div class="breathing-circle-wrap">
+        <div id="breathingCircle"></div>
+    </div>
+
+    <div class="breathing-meta">
+        <span>Phase: <strong id="breathingPhase">Press start</strong></span>
+        <span>·</span>
+        <span>Seconds <strong id="breathingCount">0</strong></span>
+        <span>·</span>
+        <span>Cycles <strong id="breathingCycles">0</strong></span>
+    </div>
+
+    <div style="display: flex; gap: 0.5rem; justify-content: center; margin-top: 1.25rem;">
+        <button id="breathingStart" class="btn btn-accent" type="button">Start</button>
+        <button id="breathingLog" class="btn btn-ghost" type="button" style="color: var(--paper); border-color: rgba(251,250,246,.4);" form="wellnessLogForm">Log this session</button>
+    </div>
+</section>
+
+<form id="wellnessLogForm" method="POST" action="{{ url_for('wellness.wellness_log') }}">
+    <input type="hidden" name="activity" value="breathing">
+    <input type="hidden" name="duration_seconds" value="0">
+</form>
+
+<div class="card">
+    <p class="eyebrow">Other activities</p>
+    <h2>Log a small win</h2>
+    <p>It doesn't have to be a big thing — a one-minute pause counts as practice.</p>
+
+    <form method="POST" action="{{ url_for('wellness.wellness_log') }}" style="margin-top: 1rem;">
+        <div class="form-group">
+            <label>Pick what you did</label>
+            <div class="activity-pills">
+                {% for a in activities %}
+                    <input type="radio" id="act-{{ a }}" name="activity" value="{{ a }}" {{ 'checked' if loop.first else '' }}>
+                    <label for="act-{{ a }}">{{ a|replace('-', ' ') }}</label>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="duration_seconds">Duration (seconds)</label>
+            <input class="form-control" type="number" id="duration_seconds" name="duration_seconds" value="60" min="0">
+        </div>
+
+        <div class="form-group">
+            <label for="note">Note (optional)</label>
+            <textarea class="form-control" id="note" name="note" rows="2" placeholder="Anything you'd like to remember."></textarea>
+        </div>
+
+        <button class="btn btn-primary" type="submit">Log activity</button>
+    </form>
+</div>
+
+<div class="card">
+    <div class="card-head">
+        <div>
+            <p class="eyebrow">Your practice</p>
+            <h3>Recent check-ins</h3>
+        </div>
+        <div style="text-align: right;">
+            <div style="font-family: var(--font-display); font-size: 2.4rem; line-height: 1; color: var(--ink);">
+                {{ streak }}
+            </div>
+            <div style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase;">day streak</div>
+        </div>
+    </div>
+
+    {% if checkins %}
+        {% for c in checkins %}
+            <div class="checkin-row">
+                <span class="glyph">{{ g.breath() }}</span>
+                <div class="body">
+                    <strong>{{ c.activity|replace('-', ' ') }}</strong>
+                    <span>
+                        {{ c.duration_seconds }}s
+                        {% if c.note %} · "{{ c.note }}"{% endif %}
+                    </span>
+                </div>
+                <div class="when">{{ c.created_at.strftime('%b %d · %H:%M') }}</div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p style="color: var(--muted); text-align: center; padding: 1.5rem 0; margin: 0;">
+            No check-ins yet. Start with the breathing circle above — even one cycle counts.
+        </p>
+    {% endif %}
+</div>
+{% endblock %}

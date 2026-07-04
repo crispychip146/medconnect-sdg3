@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% import "_glyphs.html" as g %}
+{% set container_class = "" %}
+
+{% block title %}About — MedConnect{% endblock %}
+
+{% block content %}
+<div class="card">
+    <p class="eyebrow">Our brief</p>
+    <h2>A quieter, kinder corner of the internet for mental health.</h2>
+    <p class="lede" style="font-size: 1.1rem; max-width: 60ch; color: var(--ink-soft);">
+        MedConnect was built for the <strong style="color: var(--primary-deep);">UN SDG 3: Good Health and Well-being</strong>
+        hackathon. We focused on the part of "well-being" that's still under-served by
+        most consumer apps: <em>mental health</em>.
+    </p>
+    <div class="mood-ribbon" style="margin: 1.5rem 0;"></div>
+</div>
+
+<div class="about-grid">
+    <div class="card">
+        <p class="eyebrow">What's here</p>
+        <h2>Six features, one goal.</h2>
+        <p>Each piece is small, but together they cover the loop: notice → express → learn → rest.</p>
+
+        <div style="display: grid; gap: 0.85rem; margin-top: 1.25rem;">
+            <div style="display: flex; gap: 0.85rem; align-items: flex-start;">
+                <span class="glyph" style="color: var(--primary); width: 28px; height: 28px; flex-shrink: 0;">{{ g.pulse() }}</span>
+                <div>
+                    <strong>Mood tracking</strong>
+                    <p style="margin: 0; font-size: 0.92rem;">A 1–10 daily check-in with a 14-day line chart so patterns become visible without judgement.</p>
+                </div>
+            </div>
+            <div style="display: flex; gap: 0.85rem; align-items: flex-start;">
+                <span class="glyph" style="color: var(--peach-deep); width: 28px; height: 28px; flex-shrink: 0;">{{ g.conversation() }}</span>
+                <div>
+                    <strong>Peer support forum</strong>
+                    <p style="margin: 0; font-size: 0.92rem;">Six categories; anonymous option on every post and comment; respectful moderation cues.</p>
+                </div>
+            </div>
+            <div style="display: flex; gap: 0.85rem; align-items: flex-start;">
+                <span class="glyph" style="color: var(--primary); width: 28px; height: 28px; flex-shrink: 0;">{{ g.breath() }}</span>
+                <div>
+                    <strong>Guided wellness exercises</strong>
+                    <p style="margin: 0; font-size: 0.92rem;">Animated 4-4-4-4 box-breathing, plus logging for gratitude, grounding, and body-scan practice.</p>
+                </div>
+            </div>
+            <div style="display: flex; gap: 0.85rem; align-items: flex-start;">
+                <span class="glyph" style="color: var(--ink); width: 28px; height: 28px; flex-shrink: 0;">{{ g.book() }}</span>
+                <div>
+                    <strong>Resource library</strong>
+                    <p style="margin: 0; font-size: 0.92rem;">A curated, real-URL-only list of hotlines, articles, and apps, filtered by category.</p>
+                </div>
+            </div>
+            <div style="display: flex; gap: 0.85rem; align-items: flex-start;">
+                <span class="glyph" style="color: var(--danger); width: 28px; height: 28px; flex-shrink: 0;">{{ g.shield() }}</span>
+                <div>
+                    <strong>Crisis help · always one click away</strong>
+                    <p style="margin: 0; font-size: 0.92rem;">A dedicated page surfaces crisis lines globally, regardless of where you are in the app.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <p class="eyebrow">Principles</p>
+        <div class="principles" style="grid-template-columns: 1fr;">
+            <div class="principle">
+                <h4>1. Privacy first</h4>
+                <p>Posts and comments can be anonymous. Mood entries are private. We never sell data.</p>
+            </div>
+            <div class="principle">
+                <h4>2. Safety by design</h4>
+                <p>Crisis resources are one tap away on every page footer.</p>
+            </div>
+            <div class="principle">
+                <h4>3. Evidence-friendly</h4>
+                <p>Every resource in the library points at a real, currently-operating organization.</p>
+            </div>
+            <div class="principle">
+                <h4>4. Open source</h4>
+                <p>Built with Flask + SQLite. The whole codebase is human-readable.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card" style="background: var(--warn-soft); border-color: #e9d3a3;">
+    <p style="margin: 0; display: flex; gap: 0.75rem; align-items: flex-start;">
+        <span class="glyph" style="color: var(--warn); width: 28px; height: 28px; flex-shrink: 0;">{{ g.shield() }}</span>
+        <span>
+            <strong>This app is supportive, not clinical.</strong>
+            If you are in crisis, please reach a trained human via the
+            <a href="{{ url_for('main.crisis') }}">crisis resources page</a> or your local emergency number.
+        </span>
+    </p>
+</div>
+{% endblock %}

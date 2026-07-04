@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+{% import "_glyphs.html" as g %}
+
+{% block title %}MedConnect — You are not alone{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="deco-curve" aria-hidden="true"></div>
+    <p class="eyebrow">An open community for mental health</p>
+    <h1>You are not <em>alone.</em></h1>
+    <p class="lede">
+        MedConnect is a free, supportive space to track how you feel, learn self-care
+        skills, and connect with people who understand — built around UN Sustainable
+        Development Goal&nbsp;3: Good Health and Well-being.
+    </p>
+    <div class="actions">
+        {% if user %}
+            <a class="btn btn-primary" href="{{ url_for('mood.mood_home') }}">Log today's mood <span aria-hidden="true">{{ g.arrow_right() }}</span></a>
+            <a class="btn btn-soft" href="{{ url_for('wellness.wellness_home') }}">Start a breathing exercise</a>
+        {% else %}
+            <a class="btn btn-primary" href="{{ url_for('auth.register') }}">Create your account <span aria-hidden="true">{{ g.arrow_right() }}</span></a>
+            <a class="btn btn-soft" href="{{ url_for('forum.forum_index') }}">Read the forum</a>
+        {% endif %}
+    </div>
+
+    {% if user and stats.mood_summary %}
+    <div class="stat-row">
+        <div class="stat">
+            <div class="num mono">{{ stats.mood_summary.count }}</div>
+            <div class="lbl">Entries this week</div>
+        </div>
+        {% if stats.mood_summary.average is not none %}
+        <div class="stat">
+            <div class="num mono">{{ "%.1f"|format(stats.mood_summary.average) }}<span style="font-size:1rem;color:var(--muted)">/10</span></div>
+            <div class="lbl">Weekly average</div>
+        </div>
+        {% endif %}
+        {% if stats.streak %}
+        <div class="stat">
+            <div class="num mono">{{ stats.streak }}</div>
+            <div class="lbl">Day wellness streak</div>
+        </div>
+        {% endif %}
+    </div>
+    {% else %}
+    <div class="meta">
+        <div>
+            <strong>1 in 8</strong>
+            <span>people live with a mental health condition worldwide (WHO)</span>
+        </div>
+        <div>
+            <strong>Free</strong>
+            <span>No ads, no data selling, accounts are optional</span>
+        </div>
+        <div>
+            <strong>Anonymous</strong>
+            <span>Choose to post or log privately</span>
+        </div>
+    </div>
+    {% endif %}
+</section>
+
+<div class="mood-ribbon lg" style="margin: 1rem 0 2.5rem;"></div>
+
+<h2 class="eyebrow" style="margin-top: 0;">What you can do here</h2>
+<div class="feature-grid">
+    <div class="feature">
+        <span class="glyph glyph-lg" aria-hidden="true">{{ g.pulse() }}</span>
+        <h3>Mood tracking</h3>
+        <p>A simple daily check-in with a 14-day chart. Patterns become visible without judgment.</p>
+        {% if user %}
+            <a class="btn btn-soft btn-sm" href="{{ url_for('mood.mood_home') }}">Open tracker</a>
+        {% else %}
+            <a class="btn btn-ghost" href="{{ url_for('auth.register') }}">Sign up to start</a>
+        {% endif %}
+    </div>
+    <div class="feature">
+        <span class="glyph glyph-lg" aria-hidden="true">{{ g.conversation() }}</span>
+        <h3>Peer-support forum</h3>
+        <p>Six categories: anxiety, depression, self-care, support, success stories, and general. Anonymous-friendly.</p>
+        <a class="btn btn-soft" href="{{ url_for('forum.forum_index') }}">Visit forum</a>
+    </div>
+    <div class="feature">
+        <span class="glyph glyph-lg" aria-hidden="true">{{ g.breath() }}</span>
+        <h3>Wellness exercises</h3>
+        <p>Guided box-breathing animation plus gratitude, grounding, and body-scan check-ins.</p>
+        {% if user %}
+            <a class="btn btn-soft" href="{{ url_for('wellness.wellness_home') }}">Start now</a>
+        {% else %}
+            <a class="btn btn-ghost" href="{{ url_for('auth.register') }}">Sign up to start</a>
+        {% endif %}
+    </div>
+    <div class="feature">
+        <span class="glyph glyph-lg" aria-hidden="true">{{ g.book() }}</span>
+        <h3>Resource library</h3>
+        <p>Curated hotlines, articles, and apps from WHO, NHS, NIMH, Mind, Headspace, and more.</p>
+        <a class="btn btn-soft" href="{{ url_for('resources.resources_index') }}">Browse</a>
+    </div>
+</div>
+
+<section class="sdg3">
+    <div class="label">Why this exists</div>
+    <h2>Mental health is half of well-being.</h2>
+    <p>
+        SDG 3 aims to ensure healthy lives and promote well-being for all — and mental
+        health is one of the largest contributors to the global disease burden according
+        to the WHO. Most of us can't access a therapist whenever we want to. MedConnect
+        offers free tools for emotional check-ins, peer connection, and self-care in
+        between professional support.
+    </p>
+    <div class="stats">
+        <div>
+            <div class="num mono">970M</div>
+            <div class="lbl">people living with a mental health condition (WHO, 2022)</div>
+        </div>
+        <div>
+            <div class="num mono">70%+</div>
+            <div class="lbl">of countries have &lt;1 psychiatrist per 100k people</div>
+        </div>
+        <div>
+            <div class="num mono">$1T</div>
+            <div class="lbl">annual economic cost of depression and anxiety</div>
+        </div>
+    </div>
+</section>
+{% endblock %}

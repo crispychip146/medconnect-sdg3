@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Sign up — MedConnect{% endblock %}
+
+{% block content %}
+<div class="auth-shell">
+    <div class="panel-form">
+        <p class="eyebrow">Create account</p>
+        <h2>Sign up</h2>
+        <p style="margin-bottom: 1.5rem; color: var(--ink-soft);">Your username appears with your posts unless you mark them anonymous — your choice, each time.</p>
+
+        <form method="POST" action="{{ url_for('auth.register') }}">
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input class="form-control" id="username" name="username" minlength="3" required autofocus>
+                <p class="form-hint">At least 3 characters.</p>
+            </div>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input class="form-control" id="email" type="email" name="email" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input class="form-control" id="password" type="password" name="password" minlength="6" required>
+                <p class="form-hint">At least 6 characters.</p>
+            </div>
+            <button class="btn btn-primary" type="submit">Create account</button>
+        </form>
+        <p style="margin-top: 1.5rem;">Already have one? <a href="{{ url_for('auth.login') }}">Log in →</a></p>
+    </div>
+    <div class="panel-brand">
+        <div class="ribbon-marker"></div>
+        <h2>You're joining a community.</h2>
+        <p>Not a feed. A respectful space where you can post, ask, and listen — anonymously when you want to.</p>
+        <ul>
+            <li>{{ '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>'|safe }} Free, no ads</li>
+            <li>{{ '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>'|safe }} Your data stays in your database</li>
+            <li>{{ '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>'|safe }} Crisis resources always one click away</li>
+        </ul>
+    </div>
+</div>
+{% endblock %}

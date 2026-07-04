@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}Peer-support forum — MedConnect{% endblock %}
+{% block container_class %}narrow{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; flex-wrap: wrap;">
+        <div>
+            <p class="eyebrow">Community</p>
+            <h2 style="margin-bottom: 0.25rem;">Peer-support forum</h2>
+            <p style="margin: 0;">A respectful space to share, listen, and support each other.</p>
+        </div>
+        {% if user %}
+            <a class="btn btn-primary" href="{{ url_for('forum.forum_new') }}">New post</a>
+        {% else %}
+            <a class="btn btn-primary" href="{{ url_for('auth.login') }}">Log in to post</a>
+        {% endif %}
+    </div>
+
+    <div class="chip-row">
+        <a class="chip {{ 'active' if not current_category else '' }}" href="{{ url_for('forum.forum_index') }}">All</a>
+        {% for cat in categories %}
+            <a class="chip {{ 'active' if current_category == cat else '' }}" href="{{ url_for('forum.forum_index', category=cat) }}">{{ cat|replace('-', ' ') }}</a>
+        {% endfor %}
+    </div>
+</div>
+
+<div class="thread-list">
+    {% for post in posts %}
+        <article class="thread">
+            <div class="avatar {{ 'anon' if post.anonymous else '' }}">
+                {{ 'A' if post.anonymous else post.display_author[0]|upper }}
+            </div>
+            <div class="body">
+                <h3><a href="{{ url_for('forum.forum_view', post_id=post.id) }}">{{ post.title }}</a></h3>
+                <div class="meta">
+                    <span class="tag cat">{{ post.category|replace('-', ' ') }}</span>
+                    {% if post.anonymous %}
+                        <span class="tag anon">Anonymous</span>
+                    {% else %}
+                        <span>by <strong>{{ post.display_author }}</strong></span>
+                    {% endif %}
+                    <span class="dot">·</span>
+                    <span>{{ post.created_at.strftime('%b %d, %H:%M') }}</span>
+                    <span class="dot">·</span>
+                    <span>{{ post.comments|length }} repl{{ 'y' if post.comments|length == 1 else 'ies' }}</span>
+                </div>
+                <p class="preview">{{ post.body[:200] }}{% if post.body|length > 200 %}…{% endif %}</p>
+            </div>
+        </article>
+    {% else %}
+        <div class="card" style="text-align: center; padding: 2.5rem 1rem;">
+            <p style="color: var(--muted); margin-bottom: 1rem;">No posts in this category yet.</p>
+            {% if user %}
+                <a class="btn btn-primary" href="{{ url_for('forum.forum_new') }}">Be the first to share</a>
+            {% else %}
+                <a class="btn btn-primary" href="{{ url_for('auth.register') }}">Create an account</a>
+            {% endif %}
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}
